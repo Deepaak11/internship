@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Defense Agent — Offline Chat</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <h1>Defense Agents</h1>
+        <div class="header-controls">
+          <select id="languageSelector" class="lang-selector">
+            <option value="en">🇺🇸 English</option>
+            <option value="es">🇪🇸 Español</option>
+            <option value="fr">🇫🇷 Français</option>
+          </select>
+          <button id="themeToggle" class="icon-btn" title="Toggle theme">🌙</button>
+          <button id="adminBtn" class="icon-btn" title="Admin Dashboard">⚙️</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="chat">
+        <div class="chat-header">
+          <button id="clearChatBtn" class="btn-secondary">🗑️ Clear Chat</button>
+        </div>
+        <div id="messages" class="messages"></div>
+        <div id="typingIndicator" class="typing-indicator" style="display: none;">
+          <div class="typing-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="typing-text">AI is typing...</span>
+        </div>
+        <div class="controls">
+          <div class="input-wrapper">
+            <button id="emojiBtn" class="icon-btn-small">😊</button>
+            <div id="emojiPicker" class="emoji-picker" style="display: none;"></div>
+            <button id="fileBtn" class="icon-btn-small" title="Upload file">📎</button>
+            <input type="file" id="fileInput" style="display: none;" multiple>
+            <textarea id="userInput" placeholder="Type your message..." rows="2"></textarea>
+            <button id="voiceBtn" class="icon-btn-small" title="Voice input">🎤</button>
+          </div>
+          <div class="action-buttons">
+            <button id="sendBtn">Send</button>
+            <button id="ttsBtn" class="btn-secondary" title="Text-to-Speech">🔊</button>
+          </div>
+        </div>
+      </section>
+      <aside class="info">
+        <h2>Last Response</h2>
+        <div id="lastStrategy" class="chip">Strategy: —</div>
+        <h3>Explanation</h3>
+        <div id="explanation" class="explanation-panel">—</div>
+        <h3>Flag</h3>
+        <div id="flag">—</div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div id="adminModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Admin Dashboard</h2>
+        <button class="close-btn" id="closeAdminModal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="admin-tabs">
+          <button class="tab-btn active" data-tab="sessions">Sessions</button>
+          <button class="tab-btn" data-tab="logs">Logs</button>
+        </div>
+        <div id="sessionsTab" class="tab-content active">
+          <h3>Active Sessions</h3>
+          <div id="sessionsList"></div>
+        </div>
+        <div id="logsTab" class="tab-content">
+          <h3>System Logs</h3>
+          <div id="logsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

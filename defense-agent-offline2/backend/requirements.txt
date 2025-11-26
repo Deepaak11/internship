@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic
+transformers
+torch
+datasets
+tqdm
+python-dotenv
+groq
